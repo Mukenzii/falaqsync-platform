@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {groupRows}=require('./public/sales-data.js');
+const row=(day,n=1)=>({day,ordered:n,sold:n,cancelled:0,returned:0,revenue:{UZS:'10.5',RUB:'1'},revenueMissingUnits:0});
+const rows=[row('2026-11-29'),row('2026-11-30',2),row('2026-12-01',3),row('2026-12-07',4)];
+const weeks=groupRows(rows,'week');
+assert.deepEqual(weeks.map(r=>r.sold),[1,5,4]);assert.equal(weeks[1].day,'2026-11-30');assert.equal(weeks[1].to,'2026-12-01');
+assert.deepEqual(weeks[1].revenue,{UZS:21,RUB:2});
+assert.deepEqual(groupRows(rows,'month').map(r=>r.sold),[3,7]);
+assert.equal(groupRows([row('2026-12-03')]).length,1);
+const missing=groupRows([row('2026-12-01'),{...row('2026-12-02'),sold:null,revenue:null}],'month');
+assert.equal(missing[0].sold,null);assert.equal(missing[0].revenue,null);
+assert.deepEqual(groupRows([]),[]);
+console.log('Sales chart grouping: calendar boundaries, currencies, single day and unavailable data passed.');

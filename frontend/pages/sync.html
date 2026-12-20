@@ -1,0 +1,21 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinxronlash · Falaq Nashr</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/books.css"><link rel="stylesheet" href="/workflow.css"><link rel="stylesheet" href="/stores.css"><script src="/store-context.js" defer></script><script src="/sync.js" defer></script><script src="/account.js" defer></script><link rel="stylesheet" href="/platform.css"><script src="/platform.js" defer></script></head><body><header><a class="brand" href="/"><img class="brand-logo" src="/brand/falaq-logo.png" alt="Falaq Nashr" width="194" height="60"></a><nav aria-label="Asosiy"><a href="/sales/uzum">Dashboard</a><a href="/">Katalog</a><a href="/books">Ma’lumotlar</a><a href="/fbs">FBS</a><a href="/sync" aria-current="page">Sinxron</a><a href="/matching">Ozon mosligi</a><a href="/settings">Yuborish</a><a href="/preview">Ko‘rib chiqish</a></nav></header><main class="guide-main"><h1>Uzum → Ozon sinxronlash</h1>
+
+
+<p id="syncMessage" role="status"></p>
+<section class="editor-panel"><h2>Uzum o‘zgarishlarini kuzatish</h2><p id="watchState"></p><button class="secondary" type="button" id="checkNow">Uzumni hozir tekshirish</button></section>
+<section class="editor-panel"><h2>Ozon narx formulasi</h2>
+<form id="priceForm"><div class="form-grid">
+<div class="field"><label for="currency">Ozon kabineti valyutasi</label><select id="currency"><option>RUB</option><option>UZS</option><option>USD</option><option>EUR</option><option>CNY</option><option>KZT</option><option>BYN</option></select></div>
+<div class="field"><label for="rate">Kurs (1 so‘m = ?)</label><input id="rate" inputmode="decimal" placeholder="masalan 0.0075"></div>
+<div class="field"><label for="multiplier">Koeffitsiyent</label><input id="multiplier" inputmode="decimal"></div>
+<div class="field"><label for="addend">Qo‘shimcha summa</label><input id="addend" inputmode="decimal"></div>
+<div class="field"><label for="roundingStep">Yaxlitlash qadami</label><input id="roundingStep" inputmode="decimal"></div>
+<div class="field"><label for="roundingMode">Yaxlitlash</label><select id="roundingMode"><option value="up">Yuqoriga</option><option value="nearest">Eng yaqiniga</option></select></div>
+</div>
+<label class="check-row"><input type="checkbox" id="confirmed">Formulani tekshirdim, Ozon narxlari undan hisoblansin</label>
+<label class="check-row"><input type="checkbox" id="enabled">Uzum narxi o‘zgarganda Ozon narxini avtomatik yangilash</label>
+<button class="primary" type="submit">Formulani saqlash</button> <button class="secondary" type="button" id="preview">Natijani ko‘rish</button> <button class="secondary" type="button" id="pushNow">Narxlarni hozir yuborish</button></form>
+<div id="previewRows"></div></section>
+<section><h2>Uzumdagi o‘zgarishlar</h2><div id="changes"></div></section>
+<section><h2>Narx yuborish tarixi</h2><ul id="priceHistory"></ul></section>
+</main></body></html>

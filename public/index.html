@@ -1,0 +1,24 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kitoblar · Falaq Nashr</title><meta name="nashr-controllers" content="/store-context.js,/presence.js,/app.js,/account.js"><link rel="preload" href="/brand/modern-era-bold.ttf?v=26e26eac6070" as="font" type="font/ttf" crossorigin><link rel="preload" href="/brand/modern-era-medium.ttf?v=10d635c7b959" as="font" type="font/ttf" crossorigin><link rel="preload" href="/brand/modern-era-regular.ttf?v=0793d9666b32" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/platform.css?v=90063b8e1f8d"><script src="/platform.js?v=d987549c1850" defer></script></head><body><div id="root"></div><template id="page-template">
+<header><a class="brand" href="/" aria-label="Falaq Nashr bosh sahifa"><img class="brand-logo" src="/brand/falaq-logo.png" alt="Falaq Nashr" width="194" height="60"></a><nav aria-label="Asosiy"><a href="/sales/uzum">Dashboard</a><a href="/">Katalog</a><a href="/books">Ma’lumotlar</a><a href="/fbs">FBS</a><a href="/sync">Sinxron</a><a href="/matching">Ozon mosligi</a><a href="/settings">Yuborish</a><a href="/preview">Ko‘rib chiqish</a></nav></header>
+<main>
+<div class="heading"><div><p class="eyebrow">MAHSULOTLAR</p><h1>Kitoblar katalogi</h1><p>Kitoblar, marketplace holati va umumiy FBS qoldig‘i.</p></div><div class="connection" id="connections">Ulanishlar yuklanmoqda…</div></div>
+<div class="stats" id="stats"></div>
+
+<p id="importWarning" class="import-warning" hidden></p>
+<section class="catalog-workspace" aria-label="Kitoblar katalogi">
+<div class="tools">
+<div class="search"><label for="search">Kitob qidirish</label><input id="search" type="search" placeholder="Nomi, artikuli yoki shtrix-kodi…"></div>
+<div><label for="shop">Do‘kon</label><select id="shop"><option value="">Barcha do‘konlar</option></select></div>
+<div><label for="marketFilter">Marketplace holati</label><select id="marketFilter"><option value="all">Barcha holatlar</option><option value="ozon-exists">Ozon’da mavjud</option><option value="ozon-new">Ozon’ga yuborilmagan</option><option value="wb-exists">WB’da mavjud</option><option value="wb-new">WB’ga yuborilmagan</option><option value="unverified">Holati tasdiqlanmagan</option></select></div>
+<div><label for="catalogSort">Saralash</label><select id="catalogSort"><option value="source">Katalog tartibi</option><option value="title">Nomi: A–Z</option><option value="stock">FBS: ko‘pdan kamga</option></select></div>
+</div>
+<div class="catalog-secondary-tools"><div><label class="check-filter"><input id="selectedOnly" type="checkbox">Faqat tanlanganlar</label><button class="secondary" type="button" id="selectVisible">Sahifadagilarni tanlash</button><button class="secondary" type="button" id="clearSelection">Tanlovni tozalash</button></div><div class="segmented" role="group" aria-label="Katalog ko‘rinishi"><button type="button" id="viewTable" aria-pressed="true">Ro‘yxat</button><button type="button" id="viewGrid" aria-pressed="false">Kartochkalar</button></div></div>
+<div class="catalog-meta"><span id="count" role="status">Katalog yuklanmoqda…</span><span id="date"></span></div>
+<div id="catalogTable" class="catalog-table-wrap"></div><div id="grid" class="grid" hidden></div><div id="empty" hidden>Kitob topilmadi. Qidiruv yoki do‘kon filtrini o‘zgartiring.</div>
+<div class="catalog-pagination" id="catalogPagination" hidden><span id="catalogPageCount" role="status"></span><div><button class="secondary" type="button" id="catalogPrevious">← Oldingi</button><button class="secondary" type="button" id="catalogNext">Keyingi →</button></div></div>
+</section>
+<div class="selection-bar"><div><strong id="selectedCount">0 / 100 ta kitob tanlandi</strong><p id="selectionSummary">Kamida 1 ta kitob tanlang.</p></div><button id="save" type="button">Saqlash va to‘ldirish</button></div>
+<p id="message" role="status"></p>
+</main>
+<dialog id="details"><form method="dialog"><button class="close" aria-label="Yopish">×</button></form><div id="detailContent"></div></dialog>
+</template><noscript>Platformadan foydalanish uchun JavaScript’ni yoqing.</noscript></body></html>
