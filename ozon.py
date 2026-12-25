@@ -20,7 +20,9 @@ def read(name, default):
 
 def call(path, body):
     cfg=config()
-    return request('https://api-seller.ozon.ru'+path, {'Client-Id':cfg['OZON_CLIENT_ID'],'Api-Key':cfg['OZON_API_KEY']},body)
+    client,key=cfg.get('OZON_CLIENT_ID'),cfg.get('OZON_API_KEY')
+    if not client or not key:raise RuntimeError('Ozon kalitlari kiritilmagan.')
+    return request('https://api-seller.ozon.ru'+path, {'Client-Id':client,'Api-Key':key},body)
 
 
 def categories(refresh=False):

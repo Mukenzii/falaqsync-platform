@@ -16,8 +16,14 @@ LOCK = threading.Lock()
 PORT = int(__import__('os').environ.get('PORT', '8765'))
 
 
+def raw_catalog():
+    """The saved Uzum snapshot; empty until the first successful import creates it."""
+    path = DATA / 'catalog.json'
+    return json.loads(path.read_text()) if path.exists() else {'products': [], 'shops': []}
+
+
 def catalog():
-    value = json.loads((DATA / 'catalog.json').read_text())
+    value = raw_catalog()
     # Explicit projection: only expose catalog fields needed by the viewer.
     value['products'] = [
         {k: p.get(k) for k in ('key', 'productId', 'shopId', 'shopName', 'title', 'category',
@@ -112,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(303,b'',headers={'Location':'/login'})
         if path == '/api/stores':
             with LOCK:
-                raw=json.loads((DATA/'catalog.json').read_text())
+                raw=raw_catalog()
                 return self.reply(200,stores.public_state(actor,raw))
         if path == '/stores' and actor['role']!='admin':return self.reply(403,{'error':'Faqat administrator uchun.'})
         if path == '/api/auth/users':
@@ -252,7 +258,7 @@ class Handler(BaseHTTPRequestHandler):
                 body=json.loads(self.rfile.read(length))
                 if not isinstance(body,dict):raise ValueError('So‘rov noto‘g‘ri.')
                 with LOCK:
-                    raw=json.loads((DATA/'catalog.json').read_text())
+                    raw=raw_catalog()
                     fn=stores.connect if self.path.endswith('/connect') else stores.assign
                     return self.reply(200,fn(actor,body,raw))
             except PermissionError as exc:return self.reply(403,{'error':str(exc)})
